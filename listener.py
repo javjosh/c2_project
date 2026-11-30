@@ -8,7 +8,6 @@ def server(ip, port):
     listener.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
     listener.bind((ip, port))
     listener.listen(0)
-    print('Listening...')
     target, address = listener.accept()
     print(f'Got connection from {address}')
     
@@ -32,5 +31,5 @@ def run():
         result = receive().encode('utf-8')
         print(result.decode('utf-8'))
             
-server(listener_ip, 4444)
+server(listener_ip, 1234)
 run()

