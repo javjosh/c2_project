@@ -1,0 +1,11 @@
+[Unit]
+Description=Run my script at boot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/bin/python script.py
+
+[Install]
+WantedBy=multi-user.target

