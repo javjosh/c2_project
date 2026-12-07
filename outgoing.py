@@ -42,5 +42,5 @@ def server(ip, port):
         except ConnectionRefusedError:
             time.sleep(5)  # Wait and retry
             
-server(remote_ip, 1234)
+server(remote_ip, 4444)
 run()
