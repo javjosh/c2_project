@@ -31,5 +31,5 @@ def run():
         result = receive().encode('utf-8')
         print(result.decode('utf-8'))
             
-server(listener_ip, 1234)
+server(listener_ip, 4444)
 run()
