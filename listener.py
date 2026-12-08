@@ -42,6 +42,5 @@ def run():
         print(result.decode('utf-8'))
 
 
-if __name__ == '__main__':
-    server(LISTENER_IP, LISTENER_PORT)
-    run()
+server(LISTENER_IP, LISTENER_PORT)
+run()
