@@ -3,8 +3,8 @@ import socket
 
 import config
 
-LISTENER_IP = config.ATTACKER_IP
-LISTENER_PORT = 4444
+LISTENER_IP = config.KALI_BOX_IP
+LISTENER_PORT = config.LISTENER_PORT
 RECV_BUFFER_SIZE = 1024
 
 

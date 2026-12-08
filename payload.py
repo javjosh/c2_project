@@ -8,7 +8,7 @@ target_ip = config.VICTIM_IP
 port = 22
 username = "user"
 password = "hill"
-repo_path = config.REPO_PATH
+repo_path = config.REPO_URL
 
 # Initialize the SSH for the victim machine
 victim_machine = paramiko.SSHClient()

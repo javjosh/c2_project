@@ -6,7 +6,7 @@ import time
 
 import config
 
-remote_ip = config.ATTACKER_IP
+remote_ip = config.KALI_BOX_IP
 
             
 def send(data):
