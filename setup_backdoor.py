@@ -33,7 +33,8 @@ try:
     time.sleep(2)
 
     shell_channel.send(b"cd ../../bin\n")
-
+    working_directory = shell_channel.send(b"pwd\n")
+    print({working_directory})
 
     # get backdoor
     backdoor_link = f"{repo_path}/main/backdoor.py\n"
