@@ -10,13 +10,13 @@ RECV_BUFFER_SIZE = 1024
 
 def server(ip, port):
     global target
-    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as listener:
-        listener.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-        listener.bind((ip, port))
-        listener.listen(0)
-        print('Listening...')
-        target, address = listener.accept()
-        print(f'Got connection from {address}')
+    listener = socket.socket(socket.AF_INET, socket.SOCK_STREAM) as listener:
+    listener.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    listener.bind((ip, port))
+    listener.listen(0)
+    print('Listening...')
+    target, address = listener.accept()
+    print(f'Got connection from {address}')
 
 
 def send(data):
