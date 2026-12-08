@@ -33,8 +33,10 @@ try:
     time.sleep(2)
 
     shell_channel.send(b"cd ../../bin\n")
+    time.sleep(2)
 
     shell_channel.send("pwd\n")
+    time.sleep(2)
     output = shell_channel.recv(4096).decode()
     print(output)
 
