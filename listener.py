@@ -10,7 +10,7 @@ RECV_BUFFER_SIZE = 1024
 
 def server(ip, port):
     global target
-    listener = socket.socket(socket.AF_INET, socket.SOCK_STREAM) as listener:
+    listener = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     listener.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
     listener.bind((ip, port))
     listener.listen(0)
