@@ -38,6 +38,7 @@ def server(ip, port):
     while True:
         try:
             sock.connect((ip, port))
+            print("Connected to C2 server")
             break
         except ConnectionRefusedError:
             print(f"Connection refused, retrying in 5 seconds...")
