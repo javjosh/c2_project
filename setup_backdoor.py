@@ -4,7 +4,7 @@ import paramiko
 
 import config
 
-// Run this script to setup the payload
+*Run this script to setup the payload
 
 target_ip = config.VICTIM_IP
 port = 22

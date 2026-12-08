@@ -6,7 +6,7 @@ import time
 
 import config
 
-//this is the payload/backdoor
+#this is the payload/backdoor
 
 remote_ip = config.KALI_BOX_IP
 
