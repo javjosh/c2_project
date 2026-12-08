@@ -14,6 +14,7 @@ def server(ip, port):
         listener.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         listener.bind((ip, port))
         listener.listen(0)
+        print('Listening...')
         target, address = listener.accept()
         print(f'Got connection from {address}')
 
