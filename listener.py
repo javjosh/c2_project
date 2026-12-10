@@ -33,7 +33,7 @@ def server(listener_ip, listener_port):
     # get stuck here
     victim_connection, victim_address = listener_socket.accept()
     print(f'Got connection from {victim_address}')
-
+    
 
 def run():
     while True:
