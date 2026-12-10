@@ -31,6 +31,7 @@ def server(listener_ip, listener_port):
     listener_socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
     listener_socket.bind((listener_ip, listener_port))
     listener_socket.listen(0)
+    print(f'Listening for incoming connections on {listener_ip}:{listener_port}...')
     victim_connection, victim_address = listener_socket.accept()
     print(f'Got connection from {victim_address}')
 
