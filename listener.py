@@ -39,7 +39,7 @@ def server(listener_ip, listener_port):
 # Main interaction loop
 def run():
     while True:
-        command = input('Shell#: ')
+        command = input('user@week4$ ')
         send(command)
         command_output = receive().encode('utf-8')
         print(command_output.decode('utf-8'))
