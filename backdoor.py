@@ -36,6 +36,7 @@ def server(server_ip, server_port):
             print("Connected to C2 server")
             break
         except ConnectionRefusedError:
+            print("error: Connection refused, retrying in 5 seconds...")
             time.sleep(5)  # Wait and retry
 
 
