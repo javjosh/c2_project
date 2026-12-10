@@ -5,7 +5,6 @@ Wants=network-online.target
 
 [Service]
 Type=oneshot
-WorkingDirectory=/bin
 ExecStart=/bin/python /bin/backdoor.py
 
 [Install]
